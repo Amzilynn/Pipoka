@@ -61,17 +61,6 @@ L’application est alors accessible sur **http://localhost:5174**. Le serveur N
 
 Technologies principales : React 18, Vite 6, React Router, Tailwind CSS, Framer Motion, dnd-kit, MediaPipe et SQLite pour les comptes et profils.
 
-## État et limites
-
-Boblii est un prototype de démonstration. Des données représentatives peuvent être initialisées pour présenter les espaces adultes. L’efficacité pédagogique et l’impact doivent être évalués lors de pilotes supervisés ; terminer une activité ne constitue pas une mesure clinique.
-
-Les comptes et informations des profils partagés sont conservés côté serveur. Les historiques d’activités, routines et observations restent principalement locaux au navigateur et au compte : l’association de deux adultes ne synchronise pas ces données entre appareils. Les descripteurs de reconnaissance faciale restent sur l’appareil ; cet accès enfant est une facilité d’usage sans détection de présence réelle.
-
-Les enregistrements audio ne sont pas inclus dans Git. Consulter la documentation audio pour les générer ou les installer. La vérification des adresses e-mail et la récupération de mot de passe ne sont pas encore implémentées.
-
-## Vérification technique
-
-Depuis `EduApp-main/` :
 
 ```bash
 npm run build
