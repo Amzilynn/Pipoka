@@ -6,6 +6,8 @@ import { useAuth } from '../context/AuthContext';
 import { speakText } from '../utils/speech';
 import Logo from '../components/Logo';
 import './LoginScreen.css';
+import { PRESENTATION_DEMO } from '../demo/presentation';
+import DemoLogin from '../demo/DemoLogin';
 
 const roles = [
   { id: 'enfant', title: 'Je suis un enfant', short: 'Enfant', description: 'Je me connecte avec mon visage.', symbol: '☺', color: 'blue' },
@@ -41,9 +43,9 @@ export default function LoginScreen() {
       {selected && <Link className="login-back" to={signup ? "/connexion?mode=signup" : "/connexion"}>← Changer d’espace</Link>}
       <div className="login-heading"><p className="login-eyebrow">{selected ? `ESPACE ${selected.short.toLocaleUpperCase('fr')}` : 'BIENVENUE CHEZ BOBLII'}</p>
         <h1 tabIndex={-1} ref={heading}>{selected ? role === 'enfant' ? 'Coucou, c’est toi !' : `${signup ? 'Inscription' : 'Connexion'} ${selected.short.toLocaleLowerCase('fr')}` : signup ? 'Créer mon compte.' : 'Bienvenue chez Boblii.'}</h1>
-        <p>{selected ? role === 'enfant' ? 'Regarde la caméra pour retrouver tes activités.' : 'Retrouvez votre espace d’accompagnement.' : 'Enfant, parent ou spécialiste : choisis ton espace.'}</p>
+        <p>{selected ? role === 'enfant' ? (PRESENTATION_DEMO ? 'Entre dans la démo pour retrouver tes activités.' : 'Regarde la caméra pour retrouver tes activités.') : 'Retrouvez votre espace d’accompagnement.' : 'Enfant, parent ou spécialiste : choisis ton espace.'}</p>
       </div>
-      {!selected ? <div className="login-role-grid">{roles.map((item, index) => <Link key={item.id} to={`/connexion/${item.id}${signup && item.id !== 'enfant' ? '?mode=signup' : ''}`} className={`login-role-card login-role-${item.color}`}><span className="login-role-icon" aria-hidden="true">{item.symbol}</span><span className="login-card-number">0{index + 1}</span><h2>{item.title}</h2><p>{item.description}</p><span className="login-card-link">{item.id === 'enfant' ? 'C’est moi !' : signup ? 'Créer mon compte' : 'Me connecter'} <span aria-hidden="true">→</span></span></Link>)}</div> : <div className="login-panel">{role === 'enfant' ? <ChildFaceLogin onLogin={enter} /> : <AdultLogin key={`${role}-${signup}`} role={role} signup={signup} onLogin={enter} />}</div>}
+      {!selected ? <div className="login-role-grid">{roles.map((item, index) => <Link key={item.id} to={`/connexion/${item.id}${signup && item.id !== 'enfant' ? '?mode=signup' : ''}`} className={`login-role-card login-role-${item.color}`}><span className="login-role-icon" aria-hidden="true">{item.symbol}</span><span className="login-card-number">0{index + 1}</span><h2>{item.title}</h2><p>{PRESENTATION_DEMO && item.id === 'enfant' ? 'Je découvre les activités, sans caméra pour entrer.' : item.description}</p><span className="login-card-link">{item.id === 'enfant' ? 'C’est moi !' : signup ? 'Créer mon compte' : 'Me connecter'} <span aria-hidden="true">→</span></span></Link>)}</div> : <div className="login-panel">{PRESENTATION_DEMO ? <DemoLogin role={role} onLogin={enter} /> : role === 'enfant' ? <ChildFaceLogin onLogin={enter} /> : <AdultLogin key={`${role}-${signup}`} role={role} signup={signup} onLogin={enter} />}</div>}
       {!selected && <p className="login-reassurance"><span aria-hidden="true">♡</span> Chacun son rythme. Chacun sa façon d’entrer.</p>}
     </main>
     <footer className="login-footer"><span>Apprendre. Jouer. Grandir.</span><span>Un espace pensé pour chacun.</span></footer>

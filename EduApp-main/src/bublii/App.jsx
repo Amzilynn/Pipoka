@@ -1,4 +1,5 @@
 import React from 'react';
+import { PRESENTATION_DEMO } from './demo/presentation';
 import { BrowserRouter, Routes, Route, Navigate, useParams } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { AuthProvider, RequireAdult, useAuth } from './context/AuthContext';
@@ -40,6 +41,7 @@ function SessionApp() {
   const { user, loading } = useAuth();
   if (loading) return <main className="auth-loading" role="status">Chargement de Boblii…</main>;
   return <BubliiProvider key={user?.id || 'child-device'}><WorkspaceProvider><RoutinesProvider>
+    {PRESENTATION_DEMO && <aside style={{ background: '#eee8fa', color: '#38275b', padding: '8px 16px', textAlign: 'center', fontSize: 13 }} aria-label='Mode démonstration'>Démo de présentation · Profils fictifs · Données sur cet appareil uniquement</aside>}
     <SiteNavigation />
     <Routes>
       <Route path="/" element={<LandingPage />} />

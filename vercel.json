@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm --prefix EduApp-main ci",
+  "buildCommand": "npm --prefix EduApp-main run build:demo",
+  "outputDirectory": "EduApp-main/dist",
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api/unavailable" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
+}

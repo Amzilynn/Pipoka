@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:demo": "vite build --mode presentation",
     "preview": "vite preview",
     "test:auth": "node --test services/auth.test.mjs",
     "start": "node --env-file-if-exists=.env services/server.mjs"

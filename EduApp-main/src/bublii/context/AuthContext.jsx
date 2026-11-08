@@ -2,8 +2,11 @@ import React, { createContext, useCallback, useContext, useEffect, useRef, useSt
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import { setStorageAccount } from '../utils/accountStorage';
 
+import { PRESENTATION_DEMO, demoAuth } from '../demo/presentation';
+
 const AuthContext = createContext(null);
 async function request(path, body) {
+  if (PRESENTATION_DEMO) return demoAuth(path, body);
   let response;
   try {
     response = await fetch(`/api/auth/${path}`, { method: body ? 'POST' : 'GET', credentials: 'same-origin',

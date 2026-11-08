@@ -1,0 +1,62 @@
+[
+  {
+    "key": "peter",
+    "name": "Peter",
+    "age": 7,
+    "strengths": [
+      "Mémoire visuelle",
+      "Curiosité",
+      "Sens du rythme"
+    ],
+    "supportNeeds": [
+      "Une consigne à la fois",
+      "Des repères visuels"
+    ],
+    "interests": "Les animaux, les puzzles et les histoires illustrées.",
+    "behavior": "Peter participe volontiers quand les activités sont courtes. Il aime retrouver une routine connue et prend le temps de répondre.",
+    "communication": "Utilise des phrases courtes et des gestes pour préciser ses demandes.",
+    "calmingStrategies": "Une pause au calme, une histoire et un encouragement précis."
+  },
+  {
+    "key": "emma",
+    "name": "Emma",
+    "age": 5,
+    "strengths": [
+      "Imitation",
+      "Expression des émotions"
+    ],
+    "supportNeeds": [
+      "Un adulte pour commencer"
+    ],
+    "interests": "Les marionnettes et la musique.",
+    "behavior": "Entre facilement dans une activité lorsqu’elle peut imiter un geste."
+  },
+  {
+    "key": "noah",
+    "name": "Noah",
+    "age": 9,
+    "strengths": [
+      "Autonomie quotidienne",
+      "Repérage spatial"
+    ],
+    "supportNeeds": [
+      "Des consignes reformulées"
+    ],
+    "interests": "Les parcours moteurs et les animaux.",
+    "behavior": "S’engage davantage avec un objectif concret et visible."
+  },
+  {
+    "key": "amir",
+    "name": "Amir",
+    "age": 7,
+    "strengths": [
+      "Attention aux détails",
+      "Mémoire auditive"
+    ],
+    "supportNeeds": [
+      "Un environnement calme"
+    ],
+    "interests": "Les histoires et les jeux de mots.",
+    "behavior": "Préfère les petits groupes et les activités structurées."
+  }
+]
