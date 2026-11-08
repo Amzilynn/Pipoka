@@ -1,0 +1,4 @@
+# Preserve presentation exports as binary files (including text-based PDFs).
+*.pdf binary
+*.pptx binary
+*.ttf binary
